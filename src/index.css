@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-brand-dark: #034625;
+  --color-brand-primary: #05582D;
+  --color-brand-mid: #0C7A3D;
+  --color-brand-bright: #18A84B;
+  --color-brand-tint: #E4F4E9;
+  --color-brand-soft: #DFF1E5;
+  --color-brand-pill: #CBEAD5;
+  --color-ink: #0F1D14;
+  --color-ink-muted: #435348;
+  --color-footer: #0F171A;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+body {
+  caret-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  caret-color: auto;
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+
+select {
+  cursor: pointer;
+}
+
+a,
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.hero-dot-grid {
+  background-image: radial-gradient(#C8DFCF 1.15px, transparent 1.15px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
