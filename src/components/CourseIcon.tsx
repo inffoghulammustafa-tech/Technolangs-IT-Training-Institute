@@ -4,9 +4,12 @@ import {
   Code2,
   Globe,
   Laptop,
+  LayoutDashboard,
   Megaphone,
   Palette,
+  PenTool,
   Search,
+  TerminalSquare,
   TrendingUp,
   Video,
 } from 'lucide-react';
@@ -21,7 +24,7 @@ interface CourseIconProps {
 export const CourseIcon: React.FC<CourseIconProps> = ({
   iconKey,
   homeStyle = false,
-  className = 'w-11 h-11 text-[#05582D]',
+  className = 'w-6 h-6 text-white',
 }) => {
   if (homeStyle) {
     switch (iconKey) {
@@ -29,6 +32,7 @@ export const CourseIcon: React.FC<CourseIconProps> = ({
       case 'globe':
         return <Globe className={className} strokeWidth={1.8} />;
       case 'palette':
+      case 'pen':
         return <Palette className={className} strokeWidth={1.8} />;
       case 'megaphone':
         return <Megaphone className={className} strokeWidth={1.8} />;
@@ -38,6 +42,10 @@ export const CourseIcon: React.FC<CourseIconProps> = ({
       case 'search':
       case 'trending':
         return <TrendingUp className={className} strokeWidth={1.8} />;
+      case 'python':
+        return <TerminalSquare className={className} strokeWidth={1.9} />;
+      case 'uiux':
+        return <LayoutDashboard className={className} strokeWidth={1.9} />;
       case 'video':
         return <Video className={className} strokeWidth={1.8} />;
     }
@@ -46,18 +54,24 @@ export const CourseIcon: React.FC<CourseIconProps> = ({
   switch (iconKey) {
     case 'code':
     case 'globe':
-      return <Code2 className={className} strokeWidth={2.2} />;
+      return <Code2 className={className} strokeWidth={2.4} />;
+    case 'pen':
+      return <PenTool className={className} strokeWidth={2.2} />;
     case 'palette':
-      return <Palette className={className} strokeWidth={2} />;
+      return <Palette className={className} strokeWidth={2.2} />;
+    case 'python':
+      return <TerminalSquare className={className} strokeWidth={2.2} />;
     case 'megaphone':
-      return <Megaphone className={className} strokeWidth={2} />;
+      return <Megaphone className={className} strokeWidth={2.2} />;
+    case 'uiux':
+      return <LayoutDashboard className={className} strokeWidth={2.2} />;
     case 'briefcase':
     case 'laptop':
-      return <Briefcase className={className} strokeWidth={2} />;
+      return <Briefcase className={className} strokeWidth={2.2} />;
     case 'search':
     case 'trending':
       return <Search className={className} strokeWidth={2.2} />;
     case 'video':
-      return <Video className={className} strokeWidth={2} />;
+      return <Video className={className} strokeWidth={2.2} />;
   }
 };

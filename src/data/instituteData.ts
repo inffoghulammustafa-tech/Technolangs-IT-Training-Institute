@@ -34,6 +34,11 @@ export const IMAGES = {
   galleryWebLab: '/src/assets/images/gallery_web_lab_1798452519897.jpg',
   galleryDesignStudio: '/src/assets/images/gallery_design_studio_1798452519656.jpg',
   galleryTeamMentoring: '/src/assets/images/gallery_team_mentoring_1798452520936.jpg',
+  courseWebDev: '/src/assets/images/course_web_dev_1798457047020.jpg',
+  courseGraphicDesign: '/src/assets/images/course_graphic_design_1798457047659.jpg',
+  coursePython: '/src/assets/images/course_python_ai_1798457047562.jpg',
+  courseDigitalMarketing: '/src/assets/images/course_digital_marketing_1798457047966.jpg',
+  courseUiUx: '/src/assets/images/course_ui_ux_1798457048468.jpg',
 };
 
 export interface CourseItem {
@@ -41,7 +46,24 @@ export interface CourseItem {
   title: string;
   homeDesc: string;
   cardDesc: string;
-  iconKey: 'globe' | 'code' | 'palette' | 'megaphone' | 'laptop' | 'briefcase' | 'trending' | 'search' | 'video';
+  iconKey:
+    | 'globe'
+    | 'code'
+    | 'palette'
+    | 'pen'
+    | 'python'
+    | 'megaphone'
+    | 'uiux'
+    | 'laptop'
+    | 'briefcase'
+    | 'trending'
+    | 'search'
+    | 'video';
+  bannerImage: string;
+  badgeBgClass: string;
+  buttonBgClass: string;
+  buttonTextClass?: string;
+  borderHoverClass: string;
   duration: string;
   schedule: string;
   level: string;
@@ -56,38 +78,50 @@ export const COURSES: CourseItem[] = [
   {
     id: 'web-development',
     title: 'Web Development',
-    homeDesc: 'Learn Modern Web Technologies',
-    cardDesc: 'Learn modern web technologies (React, Next.js, PHP, etc.)',
+    homeDesc: 'Build modern websites with HTML, CSS, JavaScript & React.',
+    cardDesc: 'Build modern websites with HTML, CSS, JavaScript & React.',
     iconKey: 'code',
+    bannerImage: IMAGES.courseWebDev,
+    badgeBgClass: 'bg-gradient-to-br from-[#FF9F1C] to-[#F95700]',
+    buttonBgClass:
+      'bg-gradient-to-r from-[#FFAE19] to-[#FF6A00] hover:from-[#F29D0C] hover:to-[#EA5E00] shadow-[0_6px_14px_rgba(255,106,0,0.28)]',
+    buttonTextClass: 'text-[#141414]',
+    borderHoverClass: 'hover:border-[#FF8C1A]',
     duration: '3 Months',
     schedule: 'Regular & Weekend Classes',
     level: 'Beginner to Advanced',
     trainer: 'Sir Ahsan Raza',
     featuredOnHome: true,
     overview:
-      'Build responsive, production-ready websites and full-stack web applications using modern frontend and backend technologies with live lab projects.',
+      'Build responsive, production-ready websites and full-stack web applications using HTML, CSS, JavaScript, and React with live lab projects.',
     modules: [
       'HTML5, CSS3, Tailwind CSS & Responsive Layouts',
       'JavaScript (ES6+), DOM Manipulation & APIs',
-      'React.js & Next.js Component Architecture',
-      'PHP, MySQL Database Design & REST Integration',
+      'React.js Component Architecture & State Management',
+      'REST API Integration & Backend Fundamentals',
       'Git, Deployment & Portfolio Capstone Project',
     ],
-    tools: ['VS Code', 'React', 'Next.js', 'Tailwind CSS', 'PHP & MySQL'],
+    tools: ['VS Code', 'HTML & CSS', 'JavaScript', 'React', 'Tailwind CSS'],
   },
   {
-    id: 'graphic-designing',
-    title: 'Graphic Designing',
-    homeDesc: 'Create Stunning Designs',
-    cardDesc: 'Master Adobe tools & design creativity.',
-    iconKey: 'palette',
+    id: 'graphic-design',
+    title: 'Graphic Design',
+    homeDesc: 'Create stunning visuals with Photoshop & Illustrator.',
+    cardDesc: 'Create stunning visuals with Photoshop & Illustrator.',
+    iconKey: 'pen',
+    bannerImage: IMAGES.courseGraphicDesign,
+    badgeBgClass: 'bg-gradient-to-br from-[#FF3D81] to-[#D90452]',
+    buttonBgClass:
+      'bg-gradient-to-r from-[#FF2A7A] to-[#D80054] hover:from-[#EB1E6B] hover:to-[#C0004A] shadow-[0_6px_14px_rgba(216,0,84,0.28)]',
+    buttonTextClass: 'text-white',
+    borderHoverClass: 'hover:border-[#EC1E6C]',
     duration: '2 Months',
     schedule: 'Regular & Weekend Classes',
     level: 'Beginner Friendly',
     trainer: 'Sir Hamza Khan',
     featuredOnHome: true,
     overview:
-      'Develop a strong visual eye and learn brand identity, social media creatives, print media, and digital illustration with industry-standard Adobe Creative Cloud tools.',
+      'Develop a strong visual eye and master brand identity, social media creatives, print media, and vector illustration with Photoshop and Illustrator.',
     modules: [
       'Color Theory, Typography & Layout Fundamentals',
       'Adobe Photoshop Photo Manipulation & Social Posts',
@@ -95,95 +129,119 @@ export const COURSES: CourseItem[] = [
       'Print Design, Packaging & Brand Guidelines',
       'Client Briefs & Behance Portfolio Building',
     ],
-    tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Canva Pro', 'Figma Basics'],
+    tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Canva Pro', 'Brand Kits'],
+  },
+  {
+    id: 'python-programming',
+    title: 'Python Programming',
+    homeDesc: 'Learn Python for data science, AI and automation.',
+    cardDesc: 'Learn Python for data science, AI and automation.',
+    iconKey: 'python',
+    bannerImage: IMAGES.coursePython,
+    badgeBgClass: 'bg-gradient-to-br from-[#2ED45D] to-[#009A3E]',
+    buttonBgClass:
+      'bg-gradient-to-r from-[#1AC84E] to-[#008C38] hover:from-[#15B244] hover:to-[#007930] shadow-[0_6px_14px_rgba(0,140,56,0.28)]',
+    buttonTextClass: 'text-white',
+    borderHoverClass: 'hover:border-[#12A947]',
+    duration: '3 Months',
+    schedule: 'Regular & Weekend Classes',
+    level: 'Beginner to Intermediate',
+    trainer: 'Sir Ahsan Raza',
+    featuredOnHome: true,
+    overview:
+      'Master Python from core syntax and scripting to data analysis, workflow automation, and practical artificial intelligence projects.',
+    modules: [
+      'Python Fundamentals, Data Structures & OOP',
+      'Automation Scripts, File Handling & APIs',
+      'Data Science with NumPy, Pandas & Matplotlib',
+      'Machine Learning Basics & AI Model Workflows',
+      'Real-World Capstone Project & Deployment',
+    ],
+    tools: ['Python 3', 'Jupyter Notebook', 'Pandas', 'NumPy', 'Scikit-Learn'],
   },
   {
     id: 'digital-marketing',
     title: 'Digital Marketing',
-    homeDesc: 'Grow Your Business Online',
-    cardDesc: 'Grow your business online.',
+    homeDesc: 'Grow your business with modern digital skills.',
+    cardDesc: 'Grow your business with modern digital skills.',
     iconKey: 'megaphone',
+    bannerImage: IMAGES.courseDigitalMarketing,
+    badgeBgClass: 'bg-gradient-to-br from-[#8B3DFF] to-[#5200CC]',
+    buttonBgClass:
+      'bg-gradient-to-r from-[#7C2AE8] to-[#4A00C2] hover:from-[#6D22D0] hover:to-[#3E00A3] shadow-[0_6px_14px_rgba(74,0,194,0.28)]',
+    buttonTextClass: 'text-white',
+    borderHoverClass: 'hover:border-[#7124DD]',
     duration: '2 Months',
     schedule: 'Regular & Weekend Classes',
     level: 'Beginner to Intermediate',
     trainer: 'Miss Ayesha Malik',
     featuredOnHome: true,
     overview:
-      'Plan, launch, and optimize high-converting campaigns across Meta, Google Ads, Instagram, and email funnels to drive real business growth.',
+      'Plan, launch, and optimize high-converting campaigns across Meta, Google Ads, Instagram, and email funnels to drive measurable business growth.',
     modules: [
       'Digital Marketing Strategy & Funnel Architecture',
       'Meta (Facebook & Instagram) Ads Manager',
-      'Google Search & Display Advertising',
-      'Content Planning, Copywriting & Analytics',
-      'Live Campaign Auditing & Reporting',
+      'Google Search, Display & Video Advertising',
+      'Social Media Content, SEO & Copywriting',
+      'Live Campaign Auditing & GA4 Reporting',
     ],
     tools: ['Meta Ads Manager', 'Google Ads', 'GA4', 'Search Console'],
   },
   {
-    id: 'freelancing',
-    title: 'Freelancing',
-    homeDesc: 'Start Your Freelance Career',
-    cardDesc: 'Start your freelancing career.',
-    iconKey: 'briefcase',
-    duration: '1.5 Months',
-    schedule: 'Regular & Weekend Classes',
-    level: 'All Skill Levels',
-    trainer: 'Sir Usman Tariq',
-    featuredOnHome: true,
-    overview:
-      'Turn your technical or creative skill into sustainable online income by mastering profile optimization, client proposals, pricing, and international payments.',
-    modules: [
-      'Niche Selection & Service Packaging',
-      'Fiverr & Upwork Profile Optimization',
-      'Winning Proposal Writing & Client Discovery',
-      'Pricing Strategy, Negotiation & Retention',
-      'Project Delivery & Payment Setup',
-    ],
-    tools: ['Upwork', 'Fiverr', 'LinkedIn', 'Payoneer', 'Trello'],
-  },
-  {
-    id: 'seo',
-    title: 'SEO',
-    homeDesc: 'Rank Higher on Google',
-    cardDesc: 'Rank higher on Google.',
-    iconKey: 'search',
-    duration: '2 Months',
-    schedule: 'Regular & Weekend Classes',
-    level: 'Beginner to Advanced',
-    trainer: 'Sir Usman Tariq',
-    featuredOnHome: true,
-    overview:
-      'Learn modern search engine optimization from keyword research and technical audits to link building and local SEO for ranking businesses on Google.',
-    modules: [
-      'Keyword Research & Search Intent Mapping',
-      'On-Page & Content Optimization',
-      'Technical SEO, Core Web Vitals & Schema',
-      'Local SEO & Google Business Profile Ranking',
-      'Backlink Outreach & Monthly Reporting',
-    ],
-    tools: ['Ahrefs', 'Semrush', 'Google Search Console', 'Screaming Frog'],
-  },
-  {
-    id: 'video-editing',
-    title: 'Video Editing',
-    homeDesc: 'Create Professional Videos',
-    cardDesc: 'Create professional videos.',
-    iconKey: 'video',
+    id: 'ui-ux-design',
+    title: 'UI/UX Design',
+    homeDesc: 'Design amazing user experiences.',
+    cardDesc: 'Design amazing user experiences.',
+    iconKey: 'uiux',
+    bannerImage: IMAGES.courseUiUx,
+    badgeBgClass: 'bg-gradient-to-br from-[#2B82FF] to-[#0044CC]',
+    buttonBgClass:
+      'bg-gradient-to-r from-[#1A73FF] to-[#0046CC] hover:from-[#1264E6] hover:to-[#003CB3] shadow-[0_6px_14px_rgba(0,70,204,0.28)]',
+    buttonTextClass: 'text-white',
+    borderHoverClass: 'hover:border-[#1264E6]',
     duration: '2 Months',
     schedule: 'Regular & Weekend Classes',
     level: 'Beginner Friendly',
     trainer: 'Sir Hamza Khan',
+    featuredOnHome: true,
+    overview:
+      'Design intuitive web and mobile interfaces through user research, wireframing, design systems, and interactive prototyping in Figma.',
+    modules: [
+      'UX Research, Personas & User Journey Mapping',
+      'Information Architecture & Low-Fidelity Wireframes',
+      'UI Visual Hierarchy, Grids & Design Systems',
+      'Interactive Prototyping & Auto-Layout in Figma',
+      'Usability Testing & Portfolio Case Studies',
+    ],
+    tools: ['Figma', 'FigJam', 'Adobe XD', 'Design Systems'],
+  },
+  {
+    id: 'freelancing-seo',
+    title: 'Freelancing & SEO',
+    homeDesc: 'Rank higher on Google and grow online.',
+    cardDesc: 'Start freelancing and rank websites on Google.',
+    iconKey: 'briefcase',
+    bannerImage: IMAGES.galleryTeamMentoring,
+    badgeBgClass: 'bg-gradient-to-br from-[#14B8A6] to-[#0F766E]',
+    buttonBgClass:
+      'bg-gradient-to-r from-[#0D9488] to-[#0F766E] hover:from-[#0B8278] hover:to-[#0C615B] shadow-[0_6px_14px_rgba(15,118,110,0.28)]',
+    buttonTextClass: 'text-white',
+    borderHoverClass: 'hover:border-[#0D9488]',
+    duration: '2 Months',
+    schedule: 'Regular & Weekend Classes',
+    level: 'All Skill Levels',
+    trainer: 'Sir Usman Tariq',
     featuredOnHome: false,
     overview:
-      'Produce crisp, engaging videos for YouTube, reels, ads, and corporate brands using industry-leading editing workflows, color grading, and motion titles.',
+      'Combine search engine optimization with freelancing mastery—rank websites on Google while winning international clients on Upwork and Fiverr.',
     modules: [
-      'Storytelling, Pacing & Timeline Organization',
-      'Adobe Premiere Pro Editing & Audio Cleanup',
-      'Motion Graphics & Animated Titles in After Effects',
-      'Color Correction, LUTs & Sound Design',
-      'Short-Form Reels & YouTube Export Workflows',
+      'Keyword Research, On-Page & Technical SEO',
+      'Local SEO & Google Business Profile Ranking',
+      'Fiverr & Upwork Profile Optimization',
+      'Winning Proposals, Pricing & Client Retention',
+      'Monthly SEO Reporting & Payment Setup',
     ],
-    tools: ['Premiere Pro', 'After Effects', 'CapCut Pro', 'Audition'],
+    tools: ['Upwork', 'Fiverr', 'Ahrefs', 'Search Console'],
   },
 ];
 
@@ -206,9 +264,9 @@ export const TRAINERS: TrainerItem[] = [
     id: 'ahsan-raza',
     name: 'Sir Ahsan Raza',
     role: 'Web Development',
-    courseIds: ['web-development'],
+    courseIds: ['web-development', 'python-programming'],
     experience: '7+ Years Experience',
-    bio: 'Senior full-stack developer specializing in React, Next.js, PHP, and scalable web architectures. Has mentored over 2,000 students into software engineering and freelance roles.',
+    bio: 'Senior full-stack developer specializing in React, Next.js, Python, and scalable web architectures. Has mentored over 2,000 students into software engineering and freelance roles.',
     image: IMAGES.classroomSeminar,
     imageClass: 'object-cover object-[83%_29%] scale-[2.65] origin-[83%_31%]',
     linkedin: 'https://linkedin.com',
@@ -219,9 +277,9 @@ export const TRAINERS: TrainerItem[] = [
     id: 'hamza-khan',
     name: 'Sir Hamza Khan',
     role: 'Graphic Designing',
-    courseIds: ['graphic-designing', 'video-editing'],
+    courseIds: ['graphic-design', 'ui-ux-design'],
     experience: '6+ Years Experience',
-    bio: 'Creative director and visual designer focused on brand identity, Adobe Creative Cloud workflows, commercial print, and motion video production.',
+    bio: 'Creative director and visual designer focused on brand identity, Adobe Creative Cloud workflows, and modern UI/UX product design.',
     image: IMAGES.trainerMalePortrait,
     imageClass: 'object-cover object-[50%_18%] scale-[1.12] origin-[50%_20%]',
     linkedin: 'https://linkedin.com',
@@ -245,7 +303,7 @@ export const TRAINERS: TrainerItem[] = [
     id: 'usman-tariq',
     name: 'Sir Usman Tariq',
     role: 'SEO & Freelancing',
-    courseIds: ['seo', 'freelancing'],
+    courseIds: ['freelancing-seo'],
     experience: '6+ Years Experience',
     bio: 'Top-rated freelancer and organic growth strategist coaching students on technical SEO, Google rankings, high-converting Upwork proposals, and client management.',
     image: IMAGES.heroLab,

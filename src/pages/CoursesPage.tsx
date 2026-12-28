@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, Check } from 'lucide-react';
 import { COURSES, IMAGES, PageId, WHY_CHOOSE_US } from '../data/instituteData';
 import { PageBanner } from '../components/PageBanner';
-import { CourseIcon } from '../components/CourseIcon';
+import { CourseCard } from '../components/CourseCard';
 
 interface CoursesPageProps {
   onNavigate: (page: PageId) => void;
@@ -41,39 +41,11 @@ export const CoursesPage: React.FC<CoursesPageProps> = ({
           {/* 3x2 Course Cards Grid */}
           <div className="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
             {COURSES.map((course) => (
-              <div
+              <CourseCard
                 key={course.id}
-                onClick={() => onSelectCourse(course.id)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    onSelectCourse(course.id);
-                  }
-                }}
-                className="group bg-[#F7FBF8] hover:bg-white border border-[#DFECE4] hover:border-[#0C7A3D] rounded-2xl p-6 text-center shadow-[0_3px_14px_rgba(3,70,37,0.04)] hover:shadow-[0_12px_28px_rgba(3,70,37,0.1)] transition-all flex flex-col items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05582D]"
-              >
-                <div className="flex flex-col items-center">
-                  <div className="w-16 h-16 rounded-2xl bg-[#E4F4E9] group-hover:bg-[#05582D] flex items-center justify-center mb-4 transition-colors">
-                    <CourseIcon
-                      iconKey={course.iconKey}
-                      className="w-8 h-8 text-[#0C7A3D] group-hover:text-white transition-colors"
-                    />
-                  </div>
-                  <h3 className="font-display font-extrabold text-[#0F1D14] text-[18px] leading-snug">
-                    {course.title}
-                  </h3>
-                  <p className="text-[13px] text-[#4E6154] leading-relaxed mt-1.5 min-h-[40px]">
-                    {course.cardDesc}
-                  </p>
-                </div>
-
-                <span className="mt-4 inline-flex items-center gap-1.5 text-[13.5px] font-display font-bold text-[#05582D] group-hover:text-[#0C7A3D]">
-                  <span>Learn More</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </span>
-              </div>
+                course={course}
+                onSelect={onSelectCourse}
+              />
             ))}
           </div>
 

@@ -18,7 +18,7 @@ import {
   ReviewItem,
 } from '../data/instituteData';
 import { BrandMark } from '../components/Logo';
-import { CourseIcon } from '../components/CourseIcon';
+import { CourseCard } from '../components/CourseCard';
 import { GoogleGLogo, StarRow } from '../components/GoogleBadge';
 
 interface HomePageProps {
@@ -222,35 +222,11 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
           {popularCourses.map((course) => (
-            <button
+            <CourseCard
               key={course.id}
-              type="button"
-              onClick={() => onSelectCourse(course.id)}
-              className="group text-left bg-white border border-[#DCEAE1] hover:border-[#0C7A3D] rounded-2xl p-5 shadow-[0_2px_10px_rgba(3,70,37,0.04)] hover:shadow-[0_10px_24px_rgba(3,70,37,0.1)] transition-all flex flex-col justify-between min-h-[178px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#05582D]"
-            >
-              <div>
-                <div className="mb-4 inline-flex items-center justify-center">
-                  <CourseIcon
-                    iconKey={course.iconKey}
-                    homeStyle
-                    className="w-11 h-11 text-[#0C7A3D] group-hover:text-[#05582D] transition-colors"
-                  />
-                </div>
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <h3 className="font-display font-extrabold text-[#0F1D14] text-[16.5px] leading-snug group-hover:text-[#05582D] transition-colors">
-                      {course.title}
-                    </h3>
-                    <p className="text-[12.5px] text-[#506256] mt-1 leading-snug">
-                      {course.homeDesc}
-                    </p>
-                  </div>
-                  <span className="w-7 h-7 rounded-full bg-[#05582D] text-white flex items-center justify-center shrink-0 mt-1 group-hover:bg-[#0C7A3D] group-hover:translate-x-0.5 transition-all">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </div>
-            </button>
+              course={course}
+              onSelect={onSelectCourse}
+            />
           ))}
         </div>
       </section>
